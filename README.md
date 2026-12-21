@@ -133,7 +133,7 @@ For the local GitHub OAuth app, use the callback `http://localhost:8787/callback
 run `npx @modelcontextprotocol/inspector` and connect to `http://localhost:8787/mcp`.
 Claude itself can't reach `localhost`, so deploy before connecting Claude.
 
-`npm run typecheck` checks the TypeScript. `npm test` runs the automated tests (needs Node 22.18 or newer).
+`npm run typecheck` checks the TypeScript. `npm test` runs the automated tests (needs Node 22.19 or newer).
 
 ## Updating from an older copy
 
