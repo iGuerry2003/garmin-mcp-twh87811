@@ -5,6 +5,7 @@ import type { Env, Props } from "./env";
 import { allowedLogin } from "./env";
 import { garminGet, GarminError, type Query } from "./garmin";
 import { chunkRange, daySpan, MAX_CHUNK_DAYS, MAX_RANGE_DAYS, mergeChunks } from "./ranges";
+import { scrub } from "./scrub";
 
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD");
 const range = {
@@ -14,20 +15,6 @@ const range = {
 const day = { date: date.describe("Calendar day (YYYY-MM-DD)") };
 
 const MAX_CHARS = 200_000;
-
-// Fields Garmin returns that Claude doesn't need and that identify you or where you live:
-// owner name/ID/photo URLs on activities, and GPS start/end points (often your front door).
-const DROP_KEY = /^(owner|userProfilePk$|userProfilePK$|userId$)|(Latitude|Longitude)$|^(polyline|geoPolylineDTO)$/i;
-
-export function scrub(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(scrub);
-  if (value && typeof value === "object") {
-    const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(value)) if (!DROP_KEY.test(k)) out[k] = scrub(v);
-    return out;
-  }
-  return value;
-}
 
 function result(data: unknown) {
   let text = JSON.stringify(scrub(data), null, 1) ?? "null";

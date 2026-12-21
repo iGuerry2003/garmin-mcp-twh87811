@@ -23,8 +23,8 @@ Claude ──OAuth (GitHub sign-in, only you)──▶ Worker /mcp ──Bearer 
   token, caches it in KV, and refreshes it an hour before it expires.
 - **`/mcp` is locked.** Claude has to sign in through OAuth, which sends you to GitHub, and only the
   GitHub account in `ALLOWED_GITHUB_LOGIN` gets through. If it isn't set, nobody does.
-- **Read-only.** Every tool is a `GET`. Names, profile photos and GPS coordinates are stripped from
-  responses before they reach Claude.
+- **Read-only.** Every tool is a `GET`. Names, profile IDs, profile photos and GPS coordinates are
+  stripped from responses before they reach Claude (see `src/scrub.ts`).
 
 ## What it costs
 
@@ -133,7 +133,7 @@ For the local GitHub OAuth app, use the callback `http://localhost:8787/callback
 run `npx @modelcontextprotocol/inspector` and connect to `http://localhost:8787/mcp`.
 Claude itself can't reach `localhost`, so deploy before connecting Claude.
 
-`npm run typecheck` checks the TypeScript.
+`npm run typecheck` checks the TypeScript. `npm test` runs the automated tests (needs Node 22.18 or newer).
 
 ## Updating from an older copy
 
