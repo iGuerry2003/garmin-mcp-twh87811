@@ -10,3 +10,5 @@ Cambios relevantes de este proyecto, del más reciente al más antiguo.
 
 ### Añadido
 - Primeras pruebas automáticas (`npm test`), centradas en el filtro de privacidad.
+- Bloque `previews` vacío en `wrangler.jsonc`, para que Cloudflare pueda compilar las ramas sin
+  darles acceso a los datos ni a las claves de producción.

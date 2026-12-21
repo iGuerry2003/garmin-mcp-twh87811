@@ -12,7 +12,10 @@
   "kv_namespaces": [
     // No id needed: Wrangler and the Deploy button create the namespace on first deploy.
     { "binding": "OAUTH_KV" }
-  ]
+  ],
+  // Cloudflare builds a preview for every branch, and needs this block to exist. It is empty on
+  // purpose: do not add production storage or secrets here, so previews cannot reach your Garmin data.
+  "previews": {}
   // Secrets (set in the dashboard or with `npx wrangler secret put NAME`; never commit them):
   //   ALLOWED_GITHUB_LOGIN  – your GitHub username, the only account allowed to sign in
   //   GARMIN_API_KEY        – Garmin Connect personal API key
