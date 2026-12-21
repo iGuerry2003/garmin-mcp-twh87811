@@ -1,7 +1,7 @@
 # Hoja de ruta
 
 ## Ahora
-- Corregir el filtro de privacidad y tener las primeras pruebas.
+- Ampliar las pruebas al resto del código.
 - Ejecutar las pruebas automáticamente en cada pull request.
 
 ## Después
